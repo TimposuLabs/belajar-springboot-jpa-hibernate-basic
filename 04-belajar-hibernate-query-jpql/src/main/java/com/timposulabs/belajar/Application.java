@@ -26,11 +26,15 @@ public class Application {
 
 //		createMultipleStudent(studentDAO);
 			
-		readStudent(studentDAO);
+//		readStudent(studentDAO);
 			
+//		findAllQuery(studentDAO);
+		
+		findStudentByLastName(studentDAO);
+		
 		};
 	}
-
+	
 	private void createStudent(StudentDAO studentDAO) {
 		System.out.println("Creating Student...");
 		Student student = new Student(null, "Ucup", "Topekox", "ucup@gmail.com");
@@ -73,5 +77,21 @@ public class Application {
 		
 		// display student
 		System.out.println("Found student: " + studentSearch.toString());
+	}
+	
+	private void findAllQuery(StudentDAO studentDAO) {
+		List<Student> studentList = studentDAO.findAll();
+		
+		for (var student : studentList) {
+			System.out.println(student);
+		}
+	}
+
+	private void findStudentByLastName(StudentDAO studentDAO) {
+		List<Student> studentList = studentDAO.findByLastName("Topekox");
+		
+		for (var student : studentList) {
+			System.out.println(student);
+		}		
 	}
 }
