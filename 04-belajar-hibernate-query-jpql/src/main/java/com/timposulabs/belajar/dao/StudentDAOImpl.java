@@ -34,7 +34,7 @@ public class StudentDAOImpl implements StudentDAO {
 	@Override
 	@Transactional(readOnly = true)
 	public List<Student> findAll() {		
-		TypedQuery<Student> query = entityManager.createQuery("FROM Student ORDER BY lastName asc", Student.class);		
+		TypedQuery<Student> query = entityManager.createQuery("FROM Student ORDER BY lastName asc", Student.class);		// jika query berupa update data (CREATE, UPDATE, DELETE) tambhakan method 'executeUpdate()'
 		return query.getResultList();
 	}
 	
