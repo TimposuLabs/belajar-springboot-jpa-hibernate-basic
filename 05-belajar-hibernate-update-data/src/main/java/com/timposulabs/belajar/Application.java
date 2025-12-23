@@ -13,7 +13,7 @@ import com.timposulabs.belajar.entity.Student;
 @SpringBootApplication
 public class Application {
 
-	public static void main(String[] args) {
+    public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
 	}
 
@@ -22,15 +22,17 @@ public class Application {
 	public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
 		return runner -> {
 
-//		createStudent(studentDAO);
+//			createStudent(studentDAO);
 
-//		createMultipleStudent(studentDAO);
+//			createMultipleStudent(studentDAO);
 			
-//		readStudent(studentDAO);
+//			readStudent(studentDAO);
 			
-//		findAllQuery(studentDAO);
+//			findAllQuery(studentDAO);
 		
-		findStudentByLastName(studentDAO);
+//			findStudentByLastName(studentDAO);
+		
+			updateStudent(studentDAO);
 		
 		};
 	}
@@ -93,5 +95,17 @@ public class Application {
 		for (var student : studentList) {
 			System.out.println(student);
 		}		
+	}
+	
+	private void updateStudent(StudentDAO studentDAO) {
+		Long id = 9L;
+		System.out.println("Get student with id = " + id);
+		Student student = studentDAO.findById(id);	
+		
+		System.out.println("Update Student...");
+		student.setEmail("aco@gmail.com");
+		
+		studentDAO.update(student);
+		System.out.println("Updated student= " + student);
 	}
 }

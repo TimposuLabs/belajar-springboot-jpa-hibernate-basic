@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.timposulabs</groupId>
-	<artifactId>04-belajar-hibernate-query-jpql</artifactId>
+	<artifactId>05-belajar-hibernate-update-data</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>04-belajar-hibernate-query-jpql</name>
+	<name>05-belajar-hibernate-update-data</name>
 	<description>Demo project for Spring MVC</description>
 	<url/>
 	<licenses>
