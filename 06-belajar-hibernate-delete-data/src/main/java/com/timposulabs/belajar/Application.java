@@ -32,11 +32,12 @@ public class Application {
 		
 //			findStudentByLastName(studentDAO);
 		
-			updateStudent(studentDAO);
+//			updateStudent(studentDAO);
 		
+			deleteStudent(studentDAO);
 		};
 	}
-	
+
 	private void createStudent(StudentDAO studentDAO) {
 		System.out.println("Creating Student...");
 		Student student = new Student(null, "Ucup", "Topekox", "ucup@gmail.com");
@@ -107,5 +108,11 @@ public class Application {
 		
 		studentDAO.update(student);
 		System.out.println("Updated student= " + student);
+	}
+	
+	private void deleteStudent(StudentDAO studentDAO) {
+		Long id = 8L;
+		System.out.println("Delete Student with id: " + id);
+		studentDAO.delete(id);
 	}
 }
