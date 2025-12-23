@@ -1,5 +1,7 @@
 package com.timposulabs.belajar;
 
+import java.util.List;
+
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -19,7 +21,10 @@ public class Application {
 	@Bean
 	public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
 		return runner -> {
-			createStudent(studentDAO);
+			
+//			createStudent(studentDAO);
+			
+			createMultipleStudent(studentDAO);
 		};
 	}
 	
@@ -28,5 +33,20 @@ public class Application {
 		Student student = new Student(null, "Ucup", "Topekox", "ucup@gmail.com");
 		studentDAO.save(student);
 		System.out.println("Saved student.. with id " + student.getId());
+	}
+	
+	private void createMultipleStudent(StudentDAO studentDAO) {
+		System.out.println("Creating Student...");
+		Student student1 = new Student(null, "Ade", "Agustian", "adep@gmail.com");
+		Student student2 = new Student(null, "Azwar", "Anas", "azwar@gmail.com");
+		Student student3 = new Student(null, "Abdul", "Munir", "munir@gmail.com");
+		Student student4 = new Student(null, "Made", "Cantika", "cantika@gmail.com");
+		
+		studentDAO.save(student1);
+		studentDAO.save(student2);
+		studentDAO.save(student3);
+		studentDAO.save(student4);
+		
+		System.out.println("Saved multiple student.. " + List.of(student1.toString(), student2.toString(), student3.toString(), student4).toString());
 	}
 }

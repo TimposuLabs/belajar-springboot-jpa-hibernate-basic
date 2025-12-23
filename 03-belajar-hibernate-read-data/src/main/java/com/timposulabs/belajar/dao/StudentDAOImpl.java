@@ -1,11 +1,11 @@
 package com.timposulabs.belajar.dao;
 
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.timposulabs.belajar.entity.Student;
 
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 @Repository
 public class StudentDAOImpl implements StudentDAO {
@@ -21,5 +21,11 @@ public class StudentDAOImpl implements StudentDAO {
 	public void save(Student student) {
 		entityManager.persist(student);
 	}
-	
+
+	@Override
+	@Transactional(readOnly = true)
+	public Student findById(Long id) {
+		return entityManager.find(Student.class, id);
+	}
+		
 }
