@@ -30,17 +30,17 @@ public class Application {
 	
 	private void createStudent(StudentDAO studentDAO) {
 		System.out.println("Creating Student...");
-		Student student = new Student(null, "Ucup", "Topekox", "ucup@gmail.com");
+		Student student = new Student("Ucup", "Topekox", "ucup@gmail.com");
 		studentDAO.save(student);
 		System.out.println("Saved student.. with id " + student.getId());
 	}
 	
 	private void createMultipleStudent(StudentDAO studentDAO) {
 		System.out.println("Creating Student...");
-		Student student1 = new Student(null, "Ade", "Agustian", "adep@gmail.com");
-		Student student2 = new Student(null, "Azwar", "Anas", "azwar@gmail.com");
-		Student student3 = new Student(null, "Abdul", "Munir", "munir@gmail.com");
-		Student student4 = new Student(null, "Made", "Cantika", "cantika@gmail.com");
+		Student student1 = new Student("Ade", "Agustian", "adep@gmail.com");
+		Student student2 = new Student("Azwar", "Anas", "azwar@gmail.com");
+		Student student3 = new Student("Abdul", "Munir", "munir@gmail.com");
+		Student student4 = new Student("Made", "Cantika", "cantika@gmail.com");
 		
 		studentDAO.save(student1);
 		studentDAO.save(student2);
